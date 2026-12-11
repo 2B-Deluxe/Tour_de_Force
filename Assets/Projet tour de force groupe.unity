@@ -171,6 +171,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: bidon_barre_de_fer
       objectReference: {fileID: 0}
+    - target: {fileID: 8412795902802143853, guid: 09ee3c79e984f834db51dd177e958690, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -286,6 +290,10 @@ PrefabInstance:
     - target: {fileID: 9213186368925272932, guid: 5bb945ebfe467014d8242d968040eff9, type: 3}
       propertyPath: m_Name
       value: barriere_plastique
+      objectReference: {fileID: 0}
+    - target: {fileID: 9213186368925272932, guid: 5bb945ebfe467014d8242d968040eff9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -656,6 +664,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: plot
       objectReference: {fileID: 0}
+    - target: {fileID: 4042833793799180903, guid: 3e5a75ea0dbb8e543a76a6f327efc791, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5657352303151559127, guid: 3e5a75ea0dbb8e543a76a6f327efc791, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.58
@@ -909,6 +921,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: mini_barriere
       objectReference: {fileID: 0}
+    - target: {fileID: 1966593725512767365, guid: 6cb29f853827ebf478fda8940cddf383, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 2866975183579856268, guid: 6cb29f853827ebf478fda8940cddf383, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.352
@@ -1025,6 +1041,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: bidon_metalique
       objectReference: {fileID: 0}
+    - target: {fileID: 2276743203006697924, guid: 21a8577350a6caf449397c48dca62ca8, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 3305180119071217553, guid: 21a8577350a6caf449397c48dca62ca8, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.41
@@ -1087,6 +1107,10 @@ PrefabInstance:
     - target: {fileID: 1449377172584266777, guid: 20e1509d30adb5141a5a48941bfd11c3, type: 3}
       propertyPath: m_Name
       value: bout_beton
+      objectReference: {fileID: 0}
+    - target: {fileID: 1449377172584266777, guid: 20e1509d30adb5141a5a48941bfd11c3, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8835187931040234940, guid: 20e1509d30adb5141a5a48941bfd11c3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1185,6 +1209,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: brique
       objectReference: {fileID: 0}
+    - target: {fileID: 5646926725451839023, guid: 776bce344f708e848ab39d25045a9006, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1242,6 +1270,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: trou_pierre
       objectReference: {fileID: 0}
+    - target: {fileID: 9190564603077294065, guid: 049680d66d2259448a43254a04bfb827, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1258,6 +1290,10 @@ PrefabInstance:
     - target: {fileID: 4682368066811901074, guid: bd8151e77bcddb94393b8a64add5a235, type: 3}
       propertyPath: m_Name
       value: rouleau
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682368066811901074, guid: bd8151e77bcddb94393b8a64add5a235, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8315289827151867826, guid: bd8151e77bcddb94393b8a64add5a235, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1356,6 +1392,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Planche_bois
       objectReference: {fileID: 0}
+    - target: {fileID: 8289667942153075682, guid: b7ef3ce4d45d70842a8dc8350632a743, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1372,6 +1412,10 @@ PrefabInstance:
     - target: {fileID: 2769036859341904867, guid: 2f0ea1eb33c583742aa87989921fb617, type: 3}
       propertyPath: m_Name
       value: sac_siment
+      objectReference: {fileID: 0}
+    - target: {fileID: 2769036859341904867, guid: 2f0ea1eb33c583742aa87989921fb617, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4098861703882314608, guid: 2f0ea1eb33c583742aa87989921fb617, type: 3}
       propertyPath: m_LocalPosition.x
