@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3ddf3a6b7d680089a0ca0bc4c2f7edf, type: 3}
   m_Name: Mode_2v2
   m_EditorClassIdentifier: Assembly-CSharp::TourDeForce.BlocD.GameModeData
-  mode: 0
+  mode: 1
   totalRounds: 3
-  minPlayers: 2
+  minPlayers: 4
   maxPlayers: 4
   constructionDuration: 45
   shootTurnDuration: 15

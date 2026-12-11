@@ -51,6 +51,9 @@ namespace TourDeForce.BlocD
 
         private void Start()
         {
+            CurrentPhase = GamePhase.Lobby;
+            OnPhaseChanged?.Invoke(CurrentPhase);
+
             if (autoStartInEditor && debugSlots.Count >= 2)
             {
                 InitializeMatch(debugSlots, modeData);
