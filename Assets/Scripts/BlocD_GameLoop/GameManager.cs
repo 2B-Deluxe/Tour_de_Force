@@ -21,7 +21,13 @@ namespace TourDeForce.BlocD
 
         [Header("Test rapide en scène")]
         [SerializeField] private bool autoStartInEditor = true;
-        [SerializeField] private List<int> debugPlayerIds = new List<int> { 0, 1, 2 };
+        [SerializeField] private List<PlayerLobbySlot> debugSlots = new List<PlayerLobbySlot>
+        {
+            new PlayerLobbySlot(0, 0),
+            new PlayerLobbySlot(1, 0),
+            new PlayerLobbySlot(2, 1),
+            new PlayerLobbySlot(3, 1)
+        };
 
         public GamePhase CurrentPhase { get; private set; } = GamePhase.Lobby;
         public float PhaseTimer { get; private set; }
@@ -30,6 +36,7 @@ namespace TourDeForce.BlocD
 
         private readonly HashSet<int> alivePlayers = new HashSet<int>();
         private readonly Dictionary<int, int> scores = new Dictionary<int, int>();
+        private readonly Dictionary<int, int> playerTeams = new Dictionary<int, int>();
         private List<int> registeredPlayers = new List<int>();
 
         private void Awake()
@@ -44,22 +51,32 @@ namespace TourDeForce.BlocD
 
         private void Start()
         {
-            if (autoStartInEditor && debugPlayerIds.Count >= 2)
+            if (autoStartInEditor && debugSlots.Count >= 2)
             {
-                InitializeMatch(debugPlayerIds, modeData);
+                InitializeMatch(debugSlots, modeData);
             }
         }
 
-        public void InitializeMatch(List<int> playerIds, GameModeData config)
+        public bool InitializeMatch(List<PlayerLobbySlot> slots, GameModeData config)
         {
             if (config != null) modeData = config;
 
-            registeredPlayers = new List<int>(playerIds);
+            if (modeData != null && !modeData.IsValidSetup(slots, out string error))
+            {
+                Debug.LogError($"[GameManager] Configuration invalide : {error}");
+                return false;
+            }
+
+            registeredPlayers.Clear();
+            playerTeams.Clear();
             scores.Clear();
 
-            foreach (int id in registeredPlayers)
+            foreach (PlayerLobbySlot slot in slots)
             {
-                int key = GetParticipantKey(id);
+                registeredPlayers.Add(slot.playerId);
+                playerTeams[slot.playerId] = slot.teamId;
+
+                int key = GetParticipantKey(slot.playerId);
                 if (!scores.ContainsKey(key))
                 {
                     scores[key] = 0;
@@ -67,7 +84,9 @@ namespace TourDeForce.BlocD
             }
 
             CurrentRound = 0;
+            Debug.Log($"[GameManager] Partie initialisée en mode {CurrentMode} avec {registeredPlayers.Count} joueurs.");
             StartNewRound();
+            return true;
         }
 
         private void Update()
@@ -82,7 +101,7 @@ namespace TourDeForce.BlocD
             }
         }
 
-       public void StartNewRound()
+        public void StartNewRound()
         {
             CancelInvoke(nameof(StartNewRound));
 
@@ -95,7 +114,7 @@ namespace TourDeForce.BlocD
 
             int totalRounds = modeData != null ? modeData.totalRounds : 3;
             OnRoundStarted?.Invoke(CurrentRound, totalRounds);
-            Debug.Log($"[GameManager] Début de la manche {CurrentRound}/{totalRounds}");
+            Debug.Log($"[GameManager] Début de la manche {CurrentRound}/{totalRounds} ({CurrentMode})");
 
             ChangePhase(GamePhase.Construction);
         }
@@ -114,7 +133,7 @@ namespace TourDeForce.BlocD
 
                 case GamePhase.Tir:
                     float turnTime = modeData != null ? modeData.shootTurnDuration : 15f;
-                    turnManager.StartShootingPhase(alivePlayers.ToList(), turnTime);
+                    turnManager?.StartShootingPhase(alivePlayers.ToList(), turnTime);
                     break;
 
                 case GamePhase.Verification:
@@ -187,7 +206,7 @@ namespace TourDeForce.BlocD
             if (HasRoundWinner(out int winnerKey) && winnerKey != -1)
             {
                 scores[winnerKey]++;
-                Debug.Log($"[GameManager] Manche gagnée par {(CurrentMode == GameMode.DeuxContreDeux ? "l'équipe" : "le joueur")} {winnerKey} (Score : {scores[winnerKey]})");
+                Debug.Log($"[GameManager] Manche gagnée par {GetParticipantLabel(winnerKey)} (Score : {scores[winnerKey]})");
             }
             else
             {
@@ -214,13 +233,32 @@ namespace TourDeForce.BlocD
         private void HandleMatchEnd()
         {
             int overallWinner = scores.OrderByDescending(kvp => kvp.Value).First().Key;
-            Debug.Log($"[GameManager] FIN DE PARTIE ! Vainqueur : {overallWinner}");
+            Debug.Log($"[GameManager] FIN DE PARTIE ! Vainqueur : {GetParticipantLabel(overallWinner)}");
             OnMatchWon?.Invoke(overallWinner);
         }
 
         public int GetParticipantKey(int playerId)
         {
-            return CurrentMode == GameMode.DeuxContreDeux ? playerId / 2 : playerId;
+            if (CurrentMode == GameMode.DeuxContreDeux && playerTeams.TryGetValue(playerId, out int teamId))
+            {
+                return teamId;
+            }
+            return playerId;
+        }
+
+        public bool AreTeammates(int playerA, int playerB)
+        {
+            if (playerA == playerB) return true;
+            if (CurrentMode != GameMode.DeuxContreDeux) return false;
+
+            return playerTeams.TryGetValue(playerA, out int teamA) &&
+                   playerTeams.TryGetValue(playerB, out int teamB) &&
+                   teamA == teamB;
+        }
+
+        public string GetParticipantLabel(int key)
+        {
+            return CurrentMode == GameMode.DeuxContreDeux ? $"l'Équipe {key + 1}" : $"le Joueur {key}";
         }
 
         public IReadOnlyDictionary<int, int> GetScores() => scores;

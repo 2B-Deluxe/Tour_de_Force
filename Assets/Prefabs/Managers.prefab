@@ -49,7 +49,15 @@ MonoBehaviour:
   modeData: {fileID: 11400000, guid: c8485ddcb282a3a7386062f2b5121b76, type: 2}
   turnManager: {fileID: 8238859922418460650}
   autoStartInEditor: 1
-  debugPlayerIds: 000000000100000002000000
+  debugSlots:
+  - playerId: 0
+    teamId: 0
+  - playerId: 1
+    teamId: 0
+  - playerId: 2
+    teamId: 1
+  - playerId: 3
+    teamId: 1
 --- !u!114 &8238859922418460650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75,3 +83,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebugBlocD
   turnManager: {fileID: 8238859922418460650}
+  modeChacunPourSoi: {fileID: 11400000, guid: c8485ddcb282a3a7386062f2b5121b76, type: 2}
+  mode2v2: {fileID: 11400000, guid: b1d4c461394a28bd698e6f5336457259, type: 2}
