@@ -1,24 +1,17 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class Materiau : MonoBehaviour
 {
-    private bool pris;
+    public bool pris; // Est ce que l'objet est pris ??
 
-    public bool OnTriggerEnter(Collider other)
+    public void OnPris() // On prend l'objet
     {
-        if (other.CompareTag("Players"))
-        {// Cela peut-être autre chose donc à voir
-            pris = true;
-        }
-        return pris;
+        pris = true;
+        Debug.Log(name + " a été pris");
     }
-
-    public bool OnTriggerExit(Collider other)
+    public void OnPose() // On pose l'objet
     {
-        if (other.CompareTag("Players"))
-        {// Cela peut-être autre chose donc à voir
-            pris = false;
-        }
-        return pris;
+        pris = false;
+        Debug.Log(name + " a été posé");
     }
 }
