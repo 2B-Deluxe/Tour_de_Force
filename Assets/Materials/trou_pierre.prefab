@@ -12,8 +12,6 @@ GameObject:
   - component: {fileID: 1719840897393949658}
   - component: {fileID: 5787035024544987961}
   - component: {fileID: 8923607660039484776}
-  - component: {fileID: 2203584646004171479}
-  - component: {fileID: 4192437956246522563}
   m_Layer: 0
   m_Name: trou_pierre
   m_TagString: Untagged
@@ -120,45 +118,3 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!65 &2203584646004171479
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9190564603077294065}
-  m_Material: {fileID: 13400000, guid: 0ee67233f7a506c409c9fd699ab0c954, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.9755284, y: 3.6422668, z: 1.9755282}
-  m_Center: {x: -1.0805526, y: 1.8345983, z: 1.0671675}
---- !u!135 &4192437956246522563
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9190564603077294065}
-  m_Material: {fileID: 13400000, guid: 0ee67233f7a506c409c9fd699ab0c954, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 1.0237596
-  m_Center: {x: -1.0661008, y: 1.8345981, z: 1.067163}
