@@ -229,7 +229,7 @@
                     "id": "9c90a1ad-f124-4f59-9463-7415e90ea36a",
                     "path": "<Gamepad>/rightStick",
                     "interactions": "",
-                    "processors": "",
+                    "processors": "ScaleVector2(x=20,y=20)",
                     "groups": ";Manette",
                     "action": "Look",
                     "isComposite": false,

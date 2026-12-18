@@ -41,6 +41,11 @@ public class PlayerInteraction : MonoBehaviour
 
         foreach (Collider collider in colliders)
         {
+            if (collider.GetComponentInParent<PlayerInteraction>() != null)
+            {
+                continue;
+            }
+
             float distance = Vector3.Distance(
                 collider.transform.position,
                 holdPoint.position);
