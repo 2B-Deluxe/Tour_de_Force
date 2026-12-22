@@ -1,16 +1,16 @@
 using UnityEngine;
 
-public class Zone_defaite : MonoBehaviour
+public class ZoneDefaite : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public GameObject joueur;
+    private bool estElimine = false;
 
-    // Update is called once per frame
-    void Update()
+    void OnTriggerEnter(Collider other)
     {
-        
+        if (other.CompareTag("Player"))
+        {
+            estElimine = true;
+            Debug.Log("Un joueur est éliminé");
+        }
     }
 }
